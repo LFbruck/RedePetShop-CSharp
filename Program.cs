@@ -19,8 +19,8 @@ public class Program
         // Exe02();
         // Console.WriteLine("\n--------------------------------------------------------");
         // Exe03();
-        Console.WriteLine("\n--------------------------------------------------------");
-        Exe04();
+        // Console.WriteLine("\n--------------------------------------------------------");
+        // Exe04();
         Console.WriteLine("\n--------------------------------------------------------");
         Exe05();
         Console.WriteLine("\n--------------------------------------------------------");
@@ -70,6 +70,7 @@ public class Program
     public static void Exe05()
     {
         Console.WriteLine("EXERCICIO 5");
+        FormatacaoDeLinhasRefatorado.Executar();
     }
 
     public static void Exe06()

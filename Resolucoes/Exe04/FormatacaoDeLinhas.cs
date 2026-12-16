@@ -27,7 +27,7 @@ public static class FormatacaoDeLinha
             String nome = partes[0].Trim();
             String categoria = partes[1].Trim();
             String anoCriacao = partes[2].Trim();
-            String codigo = partes[3].Trim();
+            String codigo = partes[3].Trim().ToUpper();
 
             Console.WriteLine($"\nNome do animal: {nome} - Categoria Serviço contratado: {categoria} - Ano Criação: {anoCriacao} - Codigo: {codigo}");
 
