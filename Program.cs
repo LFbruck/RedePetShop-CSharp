@@ -1,4 +1,5 @@
 ﻿using RedePetShop.Resolucoes.Exe01;
+using RedePetShop.Resolucoes.Exe02;
 public class Program
 {
     public static void Main(string[] args)
@@ -47,6 +48,7 @@ public class Program
     public static void Exe02()
     {
         Console.WriteLine("EXERCICIO 2");
+        CalcularDiasDatas.Executar();
         
     }
 
