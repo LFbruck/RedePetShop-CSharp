@@ -6,11 +6,13 @@ public static class SistemaAtraso
     {
         int diasAtraso;
         int quantidadeAtrasos;
-        String entrada1 = Console.ReadLine("Informe os dias de atraso: ");
-        diasAtraso = int.TryParse(entrada1);
+        Console.WriteLine("Informe os dias de atraso: ");
+        String entrada1 = Console.ReadLine();
+        diasAtraso = int.Parse(entrada1);
 
-        String entrada2 = Console.ReadLine("Informe a quantidade de atrasos: ");
-        quantidadeAtrasos = int.TryParse(entrada2);
+        Console.WriteLine("Informe a quantidade de atrasos: ");
+        String entrada2 = Console.ReadLine();
+        quantidadeAtrasos = int.Parse(entrada2);
 
     }
 }
