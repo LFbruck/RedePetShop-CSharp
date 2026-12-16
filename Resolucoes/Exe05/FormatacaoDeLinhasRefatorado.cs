@@ -31,7 +31,7 @@ public static class FormatacaoDeLinhasRefatorado
 
     
             
-        }while(entrada!=null);
+        }
     }
 
     public static (string Nome, string Categoria, string AnoCriacao, string CodigoServico) TratarLinha(string linha)
@@ -42,7 +42,7 @@ public static class FormatacaoDeLinhasRefatorado
 
         string categoria = partes[1].Trim();
         string anoCriacao = partes[2].Trim();
-        string codigoServico = partes[3].Trim();
+        string codigoServico = partes[3].Trim().ToUpper();
         return (nome,categoria,anoCriacao,codigoServico);
         
     }
