@@ -8,9 +8,13 @@ public static class FormatacaoDeLinha
         do
         {
             Console.WriteLine("Digite os dados que deseja inserir ");
-            Console.WriteLine("exemplo: (Nome do animal;Categoria do Serviço;Ano de Nascimento;Codigo(AA000)) ");
+            Console.WriteLine("exemplo: (Nome do animal;Categoria do Serviço;Ano de Criação;Codigo(AA000)) ");
             Console.WriteLine("Pressione ENTER para encerrar a operação.");
             entrada = Console.ReadLine();
+            if(entrada == "")
+            {
+                break;
+            }
             
 
             String[] partes = entrada.Split(";");
@@ -21,11 +25,11 @@ public static class FormatacaoDeLinha
             }
 
             String nome = partes[0].Trim();
-            String servico = partes[1].Trim();
-            String anoNascimento = partes[2].Trim();
+            String categoria = partes[1].Trim();
+            String anoCriacao = partes[2].Trim();
             String codigo = partes[3].Trim();
 
-            Console.WriteLine($"Nome do animal: {nome} - Serviço contratado: {servico} - Ano nascimento: {anoNascimento} - Codigo: {codigo}");
+            Console.WriteLine($"\nNome do animal: {nome} - Categoria Serviço contratado: {categoria} - Ano Criação: {anoCriacao} - Codigo: {codigo}");
 
     
             

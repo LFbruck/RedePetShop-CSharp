@@ -1,6 +1,7 @@
 ﻿using RedePetShop.Resolucoes.Exe01;
 using RedePetShop.Resolucoes.Exe02;
 using RedePetShop.Resolucoes.Exe03;
+using RedePetShop.Resolucoes.Exe04;
 public class Program
 {
     public static void Main(string[] args)
@@ -13,11 +14,11 @@ public class Program
         Console.WriteLine("Dsenvolvido por: Luiz Filipe Bruck Reis Mattos");
         Console.WriteLine("\n--------------------------------------------------------");
         
-        Exe01();
-        Console.WriteLine("\n--------------------------------------------------------");
-        Exe02();
-        Console.WriteLine("\n--------------------------------------------------------");
-        Exe03();
+        // Exe01();
+        // Console.WriteLine("\n--------------------------------------------------------");
+        // Exe02();
+        // Console.WriteLine("\n--------------------------------------------------------");
+        // Exe03();
         Console.WriteLine("\n--------------------------------------------------------");
         Exe04();
         Console.WriteLine("\n--------------------------------------------------------");
@@ -63,6 +64,7 @@ public class Program
     public static void Exe04()
     {
         Console.WriteLine("EXERCICIO 4");
+        FormatacaoDeLinha.Executar();
     }
 
     public static void Exe05()
