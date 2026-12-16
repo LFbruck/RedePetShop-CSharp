@@ -1,5 +1,6 @@
 ﻿using RedePetShop.Resolucoes.Exe01;
 using RedePetShop.Resolucoes.Exe02;
+using RedePetShop.Resolucoes.Exe03;
 public class Program
 {
     public static void Main(string[] args)
@@ -55,6 +56,7 @@ public class Program
     public static void Exe03()
     {
         Console.WriteLine("EXERCICIO 3");
+        SistemaAtraso.Executar();
         
     }
 
