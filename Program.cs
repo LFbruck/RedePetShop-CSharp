@@ -17,19 +17,19 @@ public class Program
         Console.WriteLine("Dsenvolvido por: Luiz Filipe Bruck Reis Mattos");
         Console.WriteLine("\n--------------------------------------------------------");
         
-        // Exe01();
-        // Console.WriteLine("\n--------------------------------------------------------");
-        // Exe02();
-        // Console.WriteLine("\n--------------------------------------------------------");
-        // Exe03();
-        // Console.WriteLine("\n--------------------------------------------------------");
-        // Exe04();
-        // Console.WriteLine("\n--------------------------------------------------------");
-        // Exe05();
-        // Console.WriteLine("\n--------------------------------------------------------");
-        // Exe06();
-        // Console.WriteLine("\n--------------------------------------------------------");
-        // Exe07();
+        Exe01();
+        Console.WriteLine("\n--------------------------------------------------------");
+        Exe02();
+        Console.WriteLine("\n--------------------------------------------------------");
+        Exe03();
+        Console.WriteLine("\n--------------------------------------------------------");
+        Exe04();
+        Console.WriteLine("\n--------------------------------------------------------");
+        Exe05();
+        Console.WriteLine("\n--------------------------------------------------------");
+        Exe06();
+        Console.WriteLine("\n--------------------------------------------------------");
+        Exe07();
         Console.WriteLine("\n--------------------------------------------------------");
         Exe08();
         Console.WriteLine("\n--------------------------------------------------------");
@@ -105,6 +105,7 @@ public class Program
     public static void Exe09()
     {
         Console.WriteLine("EXERCICIO 9");
+        RedePetShop.Resolucoes.Exe09.ControleAgendamento.Executar();
     }
 
     public static void Exe10()
