@@ -6,9 +6,36 @@ public class MapaEspacoFisico
     private static string[,] CriarMapaEspaco()
     {
         string[,] espaco = new string[3,4];
-        espaco[0, 1] = "0000000000001";
-        espaco[1, 0] = "0000000000002";
-        espaco[1, 3] = "0000000000003";
-        espaco[2, 2] = "0000000000004";
+        espaco[0, 1] = "1111111111111";
+        espaco[1, 0] = "2222222222222";
+        espaco[1, 3] = "3333333333333";
+        espaco[2, 2] = "4444444444444";
+        
+        return espaco;
+    }
+    public static(bool Enocntrado, int Corredor, int Posicao) BuscarIdentificador(string[,] espaco, string codigoBuscado)
+    {
+        if (string.IsNullOrWhiteSpace(codigoBuscado))
+        {
+            return (false,-1,-1);
+        }
+
+        string alvo = codigoBuscado.Trim();
+        int totalCorredores = espaco.GetLength(0);
+        int totalPosicoes=espaco.GetLength(1);
+
+        for(int corredor = 0; corredor< totalCorredores; corredor += 1)
+        {
+            for(int posicao = 0; posicao <totalPosicoes; posicao += 1)
+            {
+                if(espaco[corredor,posicao] == alvo)
+                {
+                    return (true,corredor, posicao);
+                }
+            }
+        }
+
+
+        return (false,-1,-1);
     }
 }
