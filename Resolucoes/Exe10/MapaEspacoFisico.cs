@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using System.Runtime.InteropServices;
 
 namespace RedePetShop.Resolucoes.Ex10;
 public class MapaEspacoFisico
@@ -37,5 +38,27 @@ public class MapaEspacoFisico
 
 
         return (false,-1,-1);
+    }
+
+
+    public static void ExibirMapa(string[,] espaco)
+    {
+        int totalCorredores = espaco.GetLength(0);
+        int totalPosicoes = espaco.GetLength(1);
+
+        Console.WriteLine(" Espaço fisico (corredores x posicoes) ----");
+        for(int corredor = 0; corredor<totalCorredores; corredor += 1)
+        {
+            List<string> linha = [];
+
+
+            for(int psoicao = 0; psoicao < totalPosicoes; psoicao += 1)
+            {
+                string valor = espaco[corredor,psoicao];
+                linha.Add(string.IsNullOrWhiteSpace(valor)? "(Disponivel)" : $"({valor})");
+            }
+
+            Console.WriteLine($"Corredor: {corredor}-> {string.Join(" ", linha)}");
+        }
     }
 }
