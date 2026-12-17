@@ -1,4 +1,5 @@
 using System.Collections.Specialized;
+using Microsoft.Win32.SafeHandles;
 
 namespace RedePetShop.Resolucoes.Exe07;
 
@@ -21,6 +22,17 @@ public class ServicoHospedagem : Servico, IAgendavel
     }
     public override string DescreverDisponibilidadeItem()
     {
-        
+        if(DataPrevistaSaida <= DateTime.Now)
+        {
+            return $"Prazo para hospedagem expirado a saida estava prevista para: {DataPrevistaSaida:dd/MM/yyyy}";
+
+        }
+
+        if (VagasEsgotadas)
+        {
+            return "Todas as nossas vagas estão esgotadas no momento!";
+        }
+
+        return $"Temos vaga disponivel, com a saida prevista para: {DataPrevistaSaida:dd/MM/yyyy}";
     }
 }
