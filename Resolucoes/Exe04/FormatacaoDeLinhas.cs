@@ -4,13 +4,13 @@ public static class FormatacaoDeLinha
 {
     public static void Executar()
     {   
-        String entrada = "";
-        do
+        
+        while(true)
         {
             Console.WriteLine("Digite os dados que deseja inserir ");
             Console.WriteLine("exemplo: (Nome do Serviço;Categoria do Serviço;Ano de Criação;Codigo(AA000)) ");
             Console.WriteLine("Pressione ENTER para encerrar a operação.");
-            entrada = Console.ReadLine();
+            String entrada = Console.ReadLine();
             if(entrada == "")
             {
                 break;
@@ -33,6 +33,6 @@ public static class FormatacaoDeLinha
 
     
             
-        }while(entrada!=null);
+        }
     }
 }
