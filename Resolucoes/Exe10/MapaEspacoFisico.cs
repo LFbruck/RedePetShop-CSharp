@@ -61,4 +61,27 @@ public class MapaEspacoFisico
             Console.WriteLine($"Corredor: {corredor}-> {string.Join(" ", linha)}");
         }
     }
+
+    public static void Executar()
+    {
+        string[,] espaco = CriarMapaEspaco();
+        ExibirMapa(espaco);
+
+        string[] consultas = ["2222222222222", "3333333333333"];
+        foreach(string codigo in consultas)
+        {
+            var resultado = BuscarIdentificador(espaco,codigo);
+
+
+            if (resultado.Enocntrado)
+            {
+                Console.WriteLine($"Identificador:{codigo} enconteradp no corredor: {resultado.Corredor} e na posição: {resultado.Posicao}");
+            }
+            else
+            {
+                Console.WriteLine($"Identifcador: {codigo} não foi encontrado no mapda de espaço fisicio");
+            }
+        }
+
+    }
 }
