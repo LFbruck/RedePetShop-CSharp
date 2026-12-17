@@ -1,7 +1,9 @@
-﻿using RedePetShop.Resolucoes.Exe01;
+﻿using System.Xml.Serialization;
+using RedePetShop.Resolucoes.Exe01;
 using RedePetShop.Resolucoes.Exe02;
 using RedePetShop.Resolucoes.Exe03;
 using RedePetShop.Resolucoes.Exe04;
+using RedePetShop.Resolucoes.Exe06;
 public class Program
 {
     public static void Main(string[] args)
@@ -21,12 +23,13 @@ public class Program
         // Exe03();
         // Console.WriteLine("\n--------------------------------------------------------");
         // Exe04();
+        // Console.WriteLine("\n--------------------------------------------------------");
+        // Exe05();
         Console.WriteLine("\n--------------------------------------------------------");
-        Exe05();
+        Exe06();
         Console.WriteLine("\n--------------------------------------------------------");
         Exe07();
         Console.WriteLine("\n--------------------------------------------------------");
-
         Exe08();
         Console.WriteLine("\n--------------------------------------------------------");
         Exe09();
@@ -76,6 +79,14 @@ public class Program
     public static void Exe06()
     {
         Console.WriteLine("EXERCICIO 6");
+        var servico = new Servico("Banho","Estetica", 2026, "1234567890123");
+
+        Console.WriteLine(servico.ToString);
+
+        servico.AnoCriacao = 2028;
+        Console.WriteLine($"Testando o nao maior que o ano atual: {servico.AnoCriacao}");
+        servico.CodigoServico = "284832";
+        Console.WriteLine($"testando um codigo invalido: {servico.CodigoServico}");
     }
 
     public static void Exe07()
