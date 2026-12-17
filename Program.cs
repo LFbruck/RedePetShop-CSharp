@@ -3,7 +3,8 @@ using RedePetShop.Resolucoes.Exe01;
 using RedePetShop.Resolucoes.Exe02;
 using RedePetShop.Resolucoes.Exe03;
 using RedePetShop.Resolucoes.Exe04;
-using RedePetShop.Resolucoes.Exe06;
+using RedePetShop.Resolucoes.Exe07;
+
 public class Program
 {
     public static void Main(string[] args)
@@ -25,8 +26,8 @@ public class Program
         // Exe04();
         // Console.WriteLine("\n--------------------------------------------------------");
         // Exe05();
-        Console.WriteLine("\n--------------------------------------------------------");
-        Exe06();
+        // Console.WriteLine("\n--------------------------------------------------------");
+        // Exe06();
         Console.WriteLine("\n--------------------------------------------------------");
         Exe07();
         Console.WriteLine("\n--------------------------------------------------------");
@@ -79,19 +80,20 @@ public class Program
     public static void Exe06()
     {
         Console.WriteLine("EXERCICIO 6");
-        var servico = new Servico("Banho","Estetica", 2026, "1234567890123");
+        var servico6 = new RedePetShop.Resolucoes.Exe06.Servico("Banho","Estetica", 2026, "1234567890123");
 
-        Console.WriteLine(servico.ToString);
+        Console.WriteLine(servico6.ToString);
 
-        servico.AnoCriacao = 2028;
-        Console.WriteLine($"Testando o nao maior que o ano atual: {servico.AnoCriacao} (nao altera nao altera para o invalido)");
-        servico.CodigoServico = "284832";
-        Console.WriteLine($"testando um codigo invalido: {servico.CodigoServico} (nao altera para o invalido)");
+        servico6.AnoCriacao = 2028;
+        Console.WriteLine($"Testando o nao maior que o ano atual: {servico6.AnoCriacao} (nao altera nao altera para o invalido)");
+        servico6.CodigoServico = "284832";
+        Console.WriteLine($"testando um codigo invalido: {servico6.CodigoServico} (nao altera para o invalido)");
     }
 
     public static void Exe07()
     {
         Console.WriteLine("EXERCICIO 7");
+        ChecagemSubtipo.Executar();
     }
 
     public static void Exe08()
