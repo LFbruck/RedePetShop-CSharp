@@ -1,6 +1,6 @@
 using RedePetShop.Resolucoes.Exe07;
 namespace RedePetShop.Resolucoes.Exe08;
-public class NotificarIndisponibilidade
+public class NotificarDisponibilidade
 {
     public static void NotificaIndisponibilidade(Servico servico)
     {
@@ -19,5 +19,6 @@ public class NotificarIndisponibilidade
             {
                 onIndisponivel?.Invoke(servico);
             }
+    }
     }
 }

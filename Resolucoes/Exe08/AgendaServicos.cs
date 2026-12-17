@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using RedePetShop.Resolucoes.Exe07;
+using RedePetShop.Resolucoes.Exe08;
 namespace RedePetShop.Resolucoes.Exe08;
 
 public class AgendaServicos
@@ -25,5 +26,7 @@ public class AgendaServicos
 
         
     }
+    Action<Servico> qaundoFicarIndisponivel = NotificarDisponibilidade.NotificaIndisponibilidade;
+    NotificarDisponibilidade.VerificarDisponibilidade(servicos, qaundoFicarIndisponivel);
     }
 }
