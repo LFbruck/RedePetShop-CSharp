@@ -84,9 +84,9 @@ public class Program
         Console.WriteLine(servico.ToString);
 
         servico.AnoCriacao = 2028;
-        Console.WriteLine($"Testando o nao maior que o ano atual: {servico.AnoCriacao}");
+        Console.WriteLine($"Testando o nao maior que o ano atual: {servico.AnoCriacao} (nao altera nao altera para o invalido)");
         servico.CodigoServico = "284832";
-        Console.WriteLine($"testando um codigo invalido: {servico.CodigoServico}");
+        Console.WriteLine($"testando um codigo invalido: {servico.CodigoServico} (nao altera para o invalido)");
     }
 
     public static void Exe07()
