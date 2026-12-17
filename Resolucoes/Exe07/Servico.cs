@@ -1,6 +1,6 @@
 namespace RedePetShop.Resolucoes.Exe07;
 
-public class Servico
+public abstract class Servico
 {
     private string nome;
     private string categoria;
@@ -52,5 +52,8 @@ public class Servico
     {
         return $"\nServiço: {Nome} -> categoria: {Categoria} -> Ano de Criação: {AnoCriacao} -> Codigo: {CodigoServico}";
     }
+
+    public abstract string DescreverDisponibilidadeItem();
+
 
 }
