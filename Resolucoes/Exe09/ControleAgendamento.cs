@@ -1,3 +1,4 @@
+using System.Data.Common;
 using System.Runtime.InteropServices;
 
 namespace   RedePetShop.Resolucoes.Exe09;
@@ -20,5 +21,14 @@ public class ControleAgendamento
 
         codigoValidado = codigoLimpo;
         return true;
+    }
+
+    public void SolicitarAgendamento(string codigoEntrada)
+    {
+        if(!ValidarCodigoUnico(codigoEntrada,out string codigoValidado))
+        {
+            Console.WriteLine($"Atenção! Identificador invalido {codigoEntrada} - Informe um codigo valido com 13 digitos numericos!!");
+            return;
+        }
     }
 }
