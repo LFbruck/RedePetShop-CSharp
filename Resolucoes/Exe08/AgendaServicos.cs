@@ -17,9 +17,9 @@ public class AgendaServicos
     foreach (Servico servico in servicos)
     {
         Console.WriteLine(servico);
-        Console.WriteLine($"--> {servico.DescreverDisponibilidadeItem()});
+        Console.WriteLine($"--> {servico.DescreverDisponibilidadeItem()}");
         if(servico is IAgendavel agendavel){
-            Console.WriteLine($"-- Disponivel para agendar?: {(agendavel.Agendavel() ? 'Sim': 'não')}");
+            Console.WriteLine($"-- Disponivel para agendar?: {(agendavel.Agendavel() ? "Sim": "não")}");
         }
         
 

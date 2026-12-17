@@ -28,8 +28,8 @@ public class Program
         // Exe05();
         // Console.WriteLine("\n--------------------------------------------------------");
         // Exe06();
-        Console.WriteLine("\n--------------------------------------------------------");
-        Exe07();
+        // Console.WriteLine("\n--------------------------------------------------------");
+        // Exe07();
         Console.WriteLine("\n--------------------------------------------------------");
         Exe08();
         Console.WriteLine("\n--------------------------------------------------------");
@@ -99,6 +99,7 @@ public class Program
     public static void Exe08()
     {
         Console.WriteLine("EXERCICIO 8");
+        RedePetShop.Resolucoes.Exe08.AgendaServicos.Executar();
     }
 
     public static void Exe09()
