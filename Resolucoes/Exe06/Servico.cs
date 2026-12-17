@@ -1,4 +1,5 @@
-using System.IO.Compression;
+
+using RedePetShop.Resolucoes.Exe02;
 
 namespace RedePetShop.Resolucoes.Exe06;
 
@@ -8,6 +9,14 @@ public class Servico
     private String categoria;
     private int anoCriacao;
     private string codigoServico;
+
+    public Servico(string nome, string categoria, int anoCriacao, string codigoServico)
+    {
+        Nome = nome;
+        Categoria = categoria;
+        AnoCriacao= anoCriacao;
+        CodigoServico = codigoServico;
+    }
 
     public string Nome
     {
@@ -34,12 +43,17 @@ public class Servico
     public string CodigoServico
     {
         get=> codigoServico;
-        set => codigoServico = value;
+        set {
+            if(!string.IsNullOrWhiteSpace(value) && value.Length == 13 && value.All(char.IsDigit))
+            {
+                codigoServico = value;
+            }
+        }
     }
 
-    public override ToString(String nome, String categoria, int anoCriacao, String codigoServico)
+    public override string ToString()
     {
-        return $"\n Serviço: {nome} -> Categoria: {categoria} -> Ano de Criação: {anoCriacao} -> Codigo: {codigoServico}";
+        return $"\nServiço: {Nome} -> categoria: {Categoria} -> Ano de Criação: {AnoCriacao} -> Codigo: {CodigoServico}";
     }
 
 }
