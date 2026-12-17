@@ -1,12 +1,9 @@
-
-using RedePetShop.Resolucoes.Exe02;
-
 namespace RedePetShop.Resolucoes.Exe06;
 
 public class Servico
 {
-    private String nome;
-    private String categoria;
+    private string nome;
+    private string categoria;
     private int anoCriacao;
     private string codigoServico;
 
