@@ -8,7 +8,7 @@ public static class FormatacaoDeLinhasRefatorado
         while(true)
         {
             Console.WriteLine("Digite os dados que deseja inserir ");
-            Console.WriteLine("exemplo: (Nome do animal;Categoria do Serviço;Ano de Criação;Codigo(AA000)) ");
+            Console.WriteLine("exemplo: (Nome do serviço;Categoria do Serviço;Ano de Criação;Codigo(AA000)) ");
             Console.WriteLine("Pressione ENTER para encerrar a operação.");
             entrada = Console.ReadLine();
             if(string.IsNullOrWhiteSpace(entrada))

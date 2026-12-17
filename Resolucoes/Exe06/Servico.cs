@@ -1,3 +1,5 @@
+using System.IO.Compression;
+
 namespace RedePetShop.Resolucoes.Exe06;
 
 public class Servico
@@ -29,11 +31,15 @@ public class Servico
             }
         }
     }
-    public string CoidgoServico
+    public string CodigoServico
     {
         get=> codigoServico;
         set => codigoServico = value;
     }
 
+    public override ToString(String nome, String categoria, int anoCriacao, String codigoServico)
+    {
+        return $"\n Serviço: {nome} -> Categoria: {categoria} -> Ano de Criação: {anoCriacao} -> Codigo: {codigoServico}";
+    }
 
 }
