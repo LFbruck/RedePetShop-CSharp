@@ -163,29 +163,35 @@ public class SistemaIntegradoPetShop
         foreach (Servico servico in servicos)
         {
             Console.WriteLine(servico);
-            Console.WriteLine($"  -> {RevisaoHierarquia.Descrever(servico)}");
-            Console.WriteLine($"  -> {servico.Descrever()}");
+
+            Console.WriteLine($"  -----> {RevisaoHierarquia.Descrever(servico)}");
+            Console.WriteLine($"  ------> {servico.DescreverDisponibilidadeItem()}");
         }
     }
 
     private void RegistrarAcaoPrincipal()
     {
         Console.Write("Informe o código do item: ");
-        string codigo = (Console.ReadLine() ?? string.Empty).Trim();
 
-        Servico? encontrado = BuscarLinearPorCodigo(codigo);
+        string codigo = Console.ReadLine().Trim();
+
+        Servico encontrado = BuscarLinearPorCodigo(codigo);
+
         if (encontrado is null)
         {
-            Console.WriteLine("Item não encontrado.");
+            Console.WriteLine("Não encontramos esse item");
             return;
         }
 
         try
         {
-            if (encontrado is not IAgendavel agendavel || !agendavel.PodeAgendar())
+
+            if (encontrado is not IAgendavel agendavel || !agendavel.Agendavel())
             {
                 throw new AtendimentoJaAgendadoException(encontrado.CodigoServico);
             }
+
+
 
             if (encontrado is ServicoEstetica estetica)
             {
@@ -196,16 +202,19 @@ public class SistemaIntegradoPetShop
                 hospedagem.VagasEsgotadas = true;
             }
 
-            Console.WriteLine($"Ação principal registrada para '{encontrado.Nome}'.");
-            ItemProcessado?.Invoke(this, new ItemProcessado(encontrado, "AgendamentoRegistrado", DateTime.Now));
+
+
+            Console.WriteLine($"Ação principal foi registrada: {encontrado.Nome}");
+
+            ItemProcessado.Invoke(this, new ItemProcessado(encontrado, "AgendamentoRegistrado", DateTime.Now));
         }
         catch (AtendimentoJaAgendadoException ex)
         {
-            Console.WriteLine($"[Aviso] {ex.Message}");
+            Console.WriteLine($"Atenção: {ex.Message}");
         }
         finally
         {
-            Console.WriteLine("[Auditoria] Tentativa de ação finalizada.");
+            Console.WriteLine("Tentativa de acao finalizada");
         }
     }
 
