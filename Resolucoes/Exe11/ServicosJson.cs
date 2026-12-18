@@ -43,6 +43,35 @@ public static class ServicosJson
 
     
 
-    
+    public static List<Servico> CarregarDeArquivo(string caminhoArquivo)
+    {
+        using FileStream stream = new(caminhoArquivo, FileMode.Open, FileAccess.Read, FileShare.Read);
+        List<RegistroServicoJson>? registros = JsonSerializer.Deserialize<List<RegistroServicoJson>>(stream, OpcoesJson);
+
+        List<Servico> servicosReconstruidos = [];
+
+
+
+
+        if (registros is null)
+        {
+            return servicosReconstruidos;
+        }
+
+
+        foreach (RegistroServicoJson item in registros)
+        {
+            if (item.Tipo == nameof(ServicoEstetica))
+            {
+                servicosReconstruidos.Add(new ServicoEstetica(item.Nome,item.Categoria,item.AnoCriacao,item.CodigoServico,item.EstacaoAtendimento ?? "Estacao padrao",item.EstacaoOcupada));
+            }
+            else if (item.Tipo == nameof(ServicoHospedagem))
+            {
+                servicosReconstruidos.Add(new ServicoHospedagem(item.Nome,item.Categoria,item.AnoCriacao,item.CodigoServico,item.DataPrevistaSaida ?? DateTime.Now.AddDays(1),item.VagasEsgotadas));
+            }
+        }
+
+        return servicosReconstruidos;
+    }
 
 }
