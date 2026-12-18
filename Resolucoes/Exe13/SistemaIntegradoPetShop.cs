@@ -223,20 +223,19 @@ public class SistemaIntegradoPetShop
         Console.Write("Código para busca linear: ");
         string codigo = (Console.ReadLine() ?? string.Empty).Trim();
 
-        Servico? encontrado = BuscarLinearPorCodigo(codigo);
+        Servico encontrado = BuscarLinearPorCodigo(codigo);
         if (encontrado is null)
         {
             Console.WriteLine("Item não encontrado.");
             return;
         }
-
         Console.WriteLine($"Encontrado: {encontrado}");
         Console.WriteLine($"Disponibilidade: {encontrado.DescreverDisponibilidadeItem()}");
     }
 
-    private Servico? BuscarLinearPorCodigo(string codigo)
+    private Servico BuscarLinearPorCodigo(string codigo)
     {
-        for (int i = 0; i < servicos.Count; i++)
+        for (int i = 0; i < servicos.Count; i +=1)
         {
             if (servicos[i].CodigoServico == codigo)
             {

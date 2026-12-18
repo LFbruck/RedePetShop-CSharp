@@ -130,5 +130,8 @@ public class Program
     public static void Exe13()
     {
         Console.WriteLine("EXERCICIO 13");
+        var sistema = new RedePetShop.Resolucoes.Exe13.SistemaIntegradoPetShop();
+        
+        sistema.Executar();
     }
 }
