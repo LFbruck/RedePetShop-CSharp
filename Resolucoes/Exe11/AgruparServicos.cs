@@ -17,9 +17,11 @@ public static class AgruparServicos
                 
             }
 
-            return dicionario;
+            grupo.Add(servico);
 
         }
+
+        return dicionario;
 
     }
 
@@ -34,12 +36,21 @@ public static class AgruparServicos
             Console.WriteLine($"categoria {par.Key}: {quantidade} itens" );
 
 
-            if(quantidade > maiorQuantidade{
+            if(quantidade > maiorQuantidade){
                 maiorQuantidade=quantidade;
 
                 categoriaMaior = par.Key;
-            })
+            }
         }
+
+        if(categoriaMaior is not null)
+        {
+            Console.WriteLine($"Maior concetração: {categoriaMaior} com {maiorQuantidade} itens.");
+
+
+        }
+
+
     }
 
     
