@@ -34,10 +34,10 @@ public class Program
         // Exe08();
         // Console.WriteLine("\n--------------------------------------------------------");
         // Exe09();
-        Console.WriteLine("\n--------------------------------------------------------");
-        Exe10();
-        Console.WriteLine("\n--------------------------------------------------------");
-        Exe11();
+        // Console.WriteLine("\n--------------------------------------------------------");
+        // Exe10();
+        // Console.WriteLine("\n--------------------------------------------------------");
+        // Exe11();
         Console.WriteLine("\n--------------------------------------------------------");
         Exe12();
         Console.WriteLine("\n--------------------------------------------------------");
@@ -124,6 +124,7 @@ public class Program
     public static void Exe12()
     {
         Console.WriteLine("EXERCICIO 12");
+        RedePetShop.Resolucoes.Exe12.RevisaoHierarquia.Executar();
     }
 
     public static void Exe13()

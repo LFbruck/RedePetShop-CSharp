@@ -17,9 +17,14 @@ public static class RevisaoHierarquia
             new ServicoHospedagem("Diaria", "Hospedagem", 2025, "0000000000003", DateTime.Now.AddDays(2))
         ];
 
+
+
         foreach (Servico s in servicos)
         {
+
             Console.WriteLine($"{s.Nome} -> {Descrever(s)}");
         }
+
+        
     }
 }
