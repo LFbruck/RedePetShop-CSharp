@@ -112,12 +112,13 @@ public class Program
     {
         Console.WriteLine("EXERCICIO 10");
         RedePetShop.Resolucoes.Ex10.MapaEspacoFisico.Executar();
-        
+
     }
 
     public static void Exe11()
     {
         Console.WriteLine("EXERCICIO 11");
+        RedePetShop.Resolucoes.Exe11.ExecucaoExe11.Executar();
     }
 
     public static void Exe12()

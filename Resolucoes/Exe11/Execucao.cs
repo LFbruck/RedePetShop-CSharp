@@ -25,7 +25,7 @@ public static class ExecucaoExe11
             Console.WriteLine(ConsultaDisponibilidade.FormatarMensagem(consulta));
         }
 
-        Console.WriteLine("\n Filtro por Ctageorias / Ordem por ano de criaçnao / Resumo ");
+        Console.WriteLine("\n Filtro por Ctageorias / Ordem por ano de criação / Resumo ");
 
         Func<Servico, bool> filtroEstetica = servico  => servico.Categoria.Equals("Estetica", StringComparison.OrdinalIgnoreCase);
         Action<Servico> imprimirResumo = servico => Console.WriteLine($"->{servico.AnoCriacao} {servico.Nome} Codigo:{servico.CodigoServico}) -> {servico.DescreverDisponibilidadeItem()}");
