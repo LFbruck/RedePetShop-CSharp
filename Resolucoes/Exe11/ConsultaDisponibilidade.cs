@@ -28,9 +28,13 @@ public static class ConsultaDisponibilidade
             }
         }
 
-
+    return new ResultadoDisponibilidade(alvoBuscado,EstadoDisponibilidade.NaoEncontrado,null,"Não temos nenhum servico com esse identificador cadastrado");
     }
 
-            return new ResultadoDisponibilidade(alvoBuscado,EstadoDisponibilidade.NaoEncontrado,null,"Não temos nenhum servico com esse identificador cadastrado");
+    public static string FormatarMensagem(ResultadoDisponibilidade resultado) => resultado switch
+    {
+        { Estado: EstadoDisponibilidade.Disponivel } retorno =>$"Disponivel! {retorno.NomeServico} ({retorno.CodigoConsultado}) —- {retorno.Detalhe}",{ Estado: EstadoDisponibilidade.Indisponivel } retorno =>
+        $"Indiponivel - {retorno.NomeServico} ({retorno.CodigoConsultado}) —- {retorno.Detalhe}",{ Estado: EstadoDisponibilidade.NaoEncontrado } retorno =>
+        $"Erro não encontardo ->  Código: {retorno.CodigoConsultado} —- {retorno.Detalhe}"};
     
 }
