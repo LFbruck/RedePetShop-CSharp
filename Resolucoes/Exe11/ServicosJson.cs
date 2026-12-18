@@ -43,7 +43,7 @@ public static class ServicosJson
 
     
 
-    public static List<Servico> CarregarDeArquivo(string caminhoArquivo)
+    public static List<Servico> CarregarDoArquivo(string caminhoArquivo)
     {
         using FileStream stream = new(caminhoArquivo, FileMode.Open, FileAccess.Read, FileShare.Read);
         List<RegistroServicoJson>? registros = JsonSerializer.Deserialize<List<RegistroServicoJson>>(stream, OpcoesJson);
