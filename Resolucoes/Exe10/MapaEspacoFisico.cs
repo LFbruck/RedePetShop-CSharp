@@ -67,7 +67,7 @@ public class MapaEspacoFisico
         string[,] espaco = CriarMapaEspaco();
         ExibirMapa(espaco);
 
-        string[] consultas = ["2222222222222", "3333333333333"];
+        string[] consultas = ["2222222222222", "3333333333333", "6666666666666"];
         foreach(string codigo in consultas)
         {
             var resultado = BuscarIdentificador(espaco,codigo);
