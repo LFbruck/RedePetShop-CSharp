@@ -154,17 +154,17 @@ public class SistemaIntegradoPetShop
 
     private void ListarItens()
     {
-        if (_servicos.Count == 0)
+        if (servicos.Count == 0)
         {
-            Console.WriteLine("Nenhum item cadastrado.");
+            Console.WriteLine("Nenhum item cadastrado ate o momento, cadaste um item antes");
             return;
         }
 
-        foreach (Servico s in _servicos)
+        foreach (Servico servico in servicos)
         {
-            Console.WriteLine(s);
-            Console.WriteLine($"  -> {RevisaoHierarquiaServicos.DescreverLocalizacaoOuPrazo(s)}");
-            Console.WriteLine($"  -> {s.DescreverDisponibilidade()}");
+            Console.WriteLine(servico);
+            Console.WriteLine($"  -> {RevisaoHierarquia.Descrever(servico)}");
+            Console.WriteLine($"  -> {servico.Descrever()}");
         }
     }
 
