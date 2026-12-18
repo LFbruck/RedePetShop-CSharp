@@ -93,10 +93,10 @@ public class SistemaIntegradoPetShop
                 case "0":
                     continua = false;
                     Console.WriteLine("\n Desenvolvido por: Luiz Filipe Bruck Reis Mattos");
-                    Console.WriteLine("Saindo...");
+                    Console.WriteLine("Saindo... ");
                     break;
                 default:
-                    Console.WriteLine("Opção inválida.");
+                    Console.WriteLine("Essa opcao não é valida. Selecione outra");
                     break;
             }
         }
@@ -104,43 +104,51 @@ public class SistemaIntegradoPetShop
 
     private void CadastrarItem()
     {
-        Console.Write("Tipo (1 = Estética, 2 = Hospedagem): ");
-        string tipo = (Console.ReadLine() ?? string.Empty).Trim();
+        Console.Write("Qual tipo voce quer cadastra? (1-Estetica / 2 - Hospedagem): ");
+        string tipo = Console.ReadLine().Trim();
 
         Console.Write("Nome: ");
-        string nome = Console.ReadLine() ?? "Serviço";
+        string nome = Console.ReadLine();
 
         Console.Write("Categoria: ");
-        string categoria = Console.ReadLine() ?? "Geral";
+
+        string categoria = Console.ReadLine();
 
         Console.Write("Ano de criação: ");
         int.TryParse(Console.ReadLine(), out int ano);
-        if (ano == 0) ano = DateTime.Now.Year;
+        if (ano == 0) {
+            ano = DateTime.Now.Year;
+        }
 
-        Console.Write("Código (13 dígitos): ");
-        string entradaCodigo = Console.ReadLine() ?? string.Empty;
-        if (!ControleAgendamento.TryValidarCodigoUnico(entradaCodigo, out string codigoValido))
+        Console.Write("Código (13 digitios): ");
+        string entradaCodigo = Console.ReadLine();
+
+        if (!ControleAgendamento.ValidarCodigoUnico(entradaCodigo, out string codigoValido))
         {
-            Console.WriteLine("Código inválido. Cadastro cancelado.");
+            Console.WriteLine("Codigo invalido, terminando sua tentativa de cadastro");
             return;
         }
 
+
+
         if (tipo == "1")
         {
-            Console.Write("Estação de atendimento: ");
-            string estacao = Console.ReadLine() ?? "Cabine padrão";
-            _servicos.Add(new ServicoEstetica(nome, categoria, ano, codigoValido, estacao, estacaoOcupada: false));
-            Console.WriteLine("Serviço de estética cadastrado.");
+            Console.Write("\nEstação de atendimento: ");
+            string estacao = Console.ReadLine();
+            servicos.Add(new ServicoEstetica(nome, categoria, ano, codigoValido, estacao, estacaoOcupada: false));
+            
+            Console.WriteLine("Serviço de estética cadastrado com sucesso!!!");
         }
         else if (tipo == "2")
         {
             DateTime saida = DateTime.Now.AddDays(1);
-            _servicos.Add(new ServicoHospedagem(nome, categoria, ano, codigoValido, saida, vagasEsgotadas: false));
-            Console.WriteLine("Serviço de hospedagem cadastrado.");
+
+            servicos.Add(new ServicoHospedagem(nome, categoria, ano, codigoValido, saida, vagasEsgotadas: false));
+            Console.WriteLine("Serviço de hospedagem cadastrado com sucessO!!");
         }
         else
         {
-            Console.WriteLine("Tipo inválido.");
+            Console.WriteLine("Erro - tipo invalido");
         }
     }
 
